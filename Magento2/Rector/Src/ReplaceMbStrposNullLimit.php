@@ -11,8 +11,6 @@ use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Scalar\LNumber;
 use Rector\Rector\AbstractRector;
-use Symplify\RuleDocGenerator\ValueObject\CodeSample\CodeSample;
-use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 
 class ReplaceMbStrposNullLimit extends AbstractRector
 {
@@ -41,19 +39,4 @@ class ReplaceMbStrposNullLimit extends AbstractRector
         return null;
     }
 
-    /**
-     * @inheritDoc
-     */
-    public function getRuleDefinition(): RuleDefinition
-    {
-        return new RuleDefinition(
-            'Change mb_strpos offset from null to 0',
-            [
-                new CodeSample(
-                    'mb_strpos("pattern", "subject", null, "encoding");',
-                    'mb_strpos("pattern", "subject", 0, "encoding");'
-                ),
-            ]
-        );
-    }
 }

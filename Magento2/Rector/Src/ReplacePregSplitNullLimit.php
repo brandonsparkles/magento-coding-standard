@@ -11,8 +11,6 @@ use PhpParser\Node;
 use PhpParser\Node\Expr\ConstFetch;
 use PhpParser\Node\Expr\FuncCall;
 use Rector\Rector\AbstractRector;
-use Symplify\RuleDocGenerator\ValueObject\CodeSample\CodeSample;
-use Symplify\RuleDocGenerator\ValueObject\RuleDefinition;
 
 class ReplacePregSplitNullLimit extends AbstractRector
 {
@@ -42,19 +40,4 @@ class ReplacePregSplitNullLimit extends AbstractRector
         return null;
     }
 
-    /**
-     * @inheritDoc
-     */
-    public function getRuleDefinition(): RuleDefinition
-    {
-        return new RuleDefinition(
-            'Change preg_split limit from null to -1',
-            [
-                new CodeSample(
-                    'preg_split("pattern", "subject", null, 0);',
-                    'preg_split("pattern", "subject", -1, 0);'
-                ),
-            ]
-        );
-    }
 }
